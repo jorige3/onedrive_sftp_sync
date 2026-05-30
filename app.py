@@ -1,26 +1,26 @@
-"""
-Main application entry point.
-
-Workflow:
-1. Read configuration
-2. Scan watch folder for CSV files
-3. Upload files to SFTP
-4. Archive processed files
-5. Log results
-"""
-
-from config import WATCH_FOLDER
+from config import WATCH_FOLDER, ARCHIVE_DIR
 from services.file_scanner import get_csv_files
+from services.archive import archive_file
+
 
 def main():
+
     print("OneDrive SFTP Sync Starting...")
-    
+
     files = get_csv_files(WATCH_FOLDER)
 
     print(f"Found {len(files)} CSV files")
 
     for file in files:
-        print(file.name)
+
+        archived_path = archive_file(
+            file,
+            ARCHIVE_DIR
+        )
+
+        print(
+            f"Archived: {archived_path.name}"
+        )
 
 
 if __name__ == "__main__":
