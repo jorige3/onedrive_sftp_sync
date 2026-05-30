@@ -13,17 +13,20 @@ Workflow:
 from config import WATCH_FOLDER, ARCHIVE_DIR
 from services.file_scanner import get_csv_files
 from services.archive import archive_file
-from services.processed_tracker import (
+from repositories.upload_repository import (
     is_processed,
-    mark_processed,
+    mark_processed
 )
 from utils.logger import logger
+from database.db import initialize_database
 
 
 def main():
     """Run the file processing workflow."""
 
     logger.info("Application started")
+    
+    initialize_database()
 
     if not WATCH_FOLDER:
         logger.error("WATCH_FOLDER is not configured")
@@ -62,6 +65,7 @@ def main():
             )
 
     logger.info("Application completed")
+    
 
 
 if __name__ == "__main__":
