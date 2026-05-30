@@ -16,6 +16,8 @@ logs/
 
 # Runtime Data
 processed_files.json
+
+# SQLite Database
 database/*.db
 
 # Archive Files
