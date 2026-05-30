@@ -47,3 +47,12 @@ class SFTPClient:
 
         if self.transport:
             self.transport.close()
+            
+    def file_exists(self, remote_path):
+
+        try:
+            self.sftp.stat(remote_path)
+            return True
+
+        except FileNotFoundError:
+            return False

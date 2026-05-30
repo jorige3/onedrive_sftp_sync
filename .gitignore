@@ -16,6 +16,7 @@ logs/
 
 # Runtime Data
 processed_files.json
+database/*.db
 
 # Archive Files
 archive/

@@ -39,6 +39,11 @@ def main():
     if not files:
         logger.info("No files to process")
         return
+    
+    if not client.file_exists(remote_path):
+        raise Exception(
+            f"Upload verification failed: {file.name}"
+        )
 
     for file in files:
         try:
