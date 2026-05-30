@@ -9,8 +9,18 @@ Workflow:
 5. Log results
 """
 
+from config import WATCH_FOLDER
+from services.file_scanner import get_csv_files
+
 def main():
     print("OneDrive SFTP Sync Starting...")
+    
+    files = get_csv_files(WATCH_FOLDER)
+
+    print(f"Found {len(files)} CSV files")
+
+    for file in files:
+        print(file.name)
 
 
 if __name__ == "__main__":
