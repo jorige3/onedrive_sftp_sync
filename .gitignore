@@ -4,31 +4,45 @@ venv/
 
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
 
 # Environment Variables
 .env
 
 # Logs
-logs/*.log
+logs/
+*.log
 
 # Runtime Data
 processed_files.json
 
-# OS Files
-.DS_Store
-Thumbs.db
+# Archive Files
+archive/
+downloads/
+
+# Test Files
+test_upload.csv
 
 # IDE
 .vscode/
 .idea/
 
-# Archive Files
-archive/*.csv
+# OS Files
+.DS_Store
+Thumbs.db
 
-# Downloads
-downloads/*.csv
+# Pytest
+.pytest_cache/
 
-test_upload.csv
+# Coverage
+.coverage
+htmlcov/
+
+# Build Artifacts
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
