@@ -1,15 +1,18 @@
 from config import WATCH_FOLDER, ARCHIVE_DIR
 from services.file_scanner import get_csv_files
 from services.archive import archive_file
+from utils.logger import logger
 
 
 def main():
 
-    print("OneDrive SFTP Sync Starting...")
+    logger.info("Application started")
 
     files = get_csv_files(WATCH_FOLDER)
 
-    print(f"Found {len(files)} CSV files")
+    logger.info(
+        f"Found {len(files)} CSV files"
+    )
 
     for file in files:
 
@@ -18,8 +21,8 @@ def main():
             ARCHIVE_DIR
         )
 
-        print(
-            f"Archived: {archived_path.name}"
+        logger.info(
+            f"Archived {archived_path.name}"
         )
 
 
