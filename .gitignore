@@ -30,3 +30,5 @@ archive/*.csv
 
 # Downloads
 downloads/*.csv
+
+test_upload.csv
