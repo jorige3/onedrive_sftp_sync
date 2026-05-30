@@ -1,43 +1,49 @@
 import paramiko
 
-class SFTPClient:
 
+class SFTPClient:
     def __init__(
         self,
         host,
         port,
         username,
-        password
+        password,
     ):
         self.host = host
         self.port = port
         self.username = username
         self.password = password
 
-    def connect(self):
+        self.transport = None
+        self.sftp = None
 
-        transport = paramiko.Transport(
+    def connect(self):
+        self.transport = paramiko.Transport(
             (self.host, self.port)
         )
 
-        transport.connect(
+        self.transport.connect(
             username=self.username,
-            password=self.password
+            password=self.password,
         )
 
         self.sftp = paramiko.SFTPClient.from_transport(
-            transport
+            self.transport
         )
 
     def upload_file(
         self,
         local_path,
-        remote_path
+        remote_path,
     ):
         self.sftp.put(
             local_path,
-            remote_path
+            remote_path,
         )
 
     def disconnect(self):
-        self.sftp.close()
+        if self.sftp:
+            self.sftp.close()
+
+        if self.transport:
+            self.transport.close()
