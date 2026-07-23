@@ -1,5 +1,6 @@
-from pathlib import Path
 import shutil
+from pathlib import Path
+
 
 def archive_file(file_path, archive_dir):
     archive_dir = Path(archive_dir)
